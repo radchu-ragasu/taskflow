@@ -1,9 +1,11 @@
 require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
+const cors = require('cors');
 const taskRoutes = require('./routes/taskRoutes');
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 app.get('/api/health', (req, res) => {
@@ -12,7 +14,6 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/tasks', taskRoutes);
 
-// MongoDB கனெக்ட் பண்ணிட்டு, அப்புறம் சர்வரை ஸ்டார்ட் பண்றோம்
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log('MongoDB Connected Successfully!');
